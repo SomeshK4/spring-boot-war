@@ -3,12 +3,16 @@
     <deployment>
         <exclude-subsystems>
             <subsystem name="logging"/>
+            <subsystem name="webservices"/>
         </exclude-subsystems>
         <exclusions>
             <module name="org.apache.logging.log4j.api"/>
             <module name="org.jboss.logging"/>
             <module name="org.jboss.logmanager"/>
             <module name="org.jboss.logmanager.log4j2"/>
+            <module name="org.apache.cxf"/>
+            <module name="org.apache.cxf.impl"/>
+            <module name="org.jboss.ws.cxf.jbossws-cxf-server"/>
         </exclusions>
     </deployment>
 </jboss-deployment-structure>
