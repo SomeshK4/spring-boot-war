@@ -49,7 +49,7 @@ The application starts on `http://localhost:8080/demo1`.
 ### WildFly Notes
 
 - A `jboss-deployment-structure.xml` is included under `src/main/webapp/WEB-INF/` to exclude WildFly's built-in logging subsystem, allowing the application to use its own Log4j2 configuration.
-- Application logs are written to `$WILDFLY_HOME/standalone/log/demo1-app.log`.
+- Application logs are written to `$WILDFLY_HOME/bin/logs/app.log`.
 
 ## API Documentation
 
