@@ -2,6 +2,7 @@ package com.example.demo;
 
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,9 +20,13 @@ import java.time.LocalDateTime;
 @RequestMapping("/demo")
 public class DemoController {
 
+    @Value("${db.password}")
+    private String dbPassword;
+
     @GetMapping
     public String hello() {
         log.info("Invoked {}.{}", this.getClass().getSimpleName(), "hello");
+        log.info("dbPassword: {}", dbPassword);
         return "Hello, World!";
     }
 
