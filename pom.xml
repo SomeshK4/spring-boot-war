@@ -24,6 +24,7 @@
         <tag/>
         <url/>
     </scm>
+
     <properties>
         <java.version>25</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
@@ -36,7 +37,6 @@
         <maven-war-plugin.version>3.5.1</maven-war-plugin.version>
         <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
         <spring-boot-maven-plugin.version>${spring-boot.version}</spring-boot-maven-plugin.version>
-        <!-- Plugins -->
     </properties>
 
     <dependencyManagement>
@@ -62,7 +62,6 @@
                     <artifactId>spring-boot-starter-logging</artifactId>
                 </exclusion>
             </exclusions>
-            <!-- Exclude default logging to use Log4j2 -->
         </dependency>
 
         <dependency>
@@ -70,12 +69,12 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
-
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-tomcat</artifactId>
             <scope>provided</scope>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-log4j2</artifactId>
@@ -86,6 +85,7 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -98,7 +98,6 @@
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>3.0.3</version>
         </dependency>
-        <!-- Swagger UI Support -->
 
         <!-- Scaler UI for REST API documentation -->
         <dependency>
@@ -106,7 +105,15 @@
             <artifactId>springdoc-openapi-starter-webmvc-scalar</artifactId>
             <version>3.0.3</version>
         </dependency>
-        <!-- Scaler UI for REST API documentation -->
+
+        <!-- Spring Security Crypto: provides Encryptors.delux(key, salt) /
+             TextEncryptor used to manually decrypt DB / MQ / app secrets that
+             are stored encrypted in application.properties. No {cipher} prefix
+             support (that requires spring-cloud-context, intentionally omitted). -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-crypto</artifactId>
+        </dependency>
     </dependencies>
 
     <build>
@@ -148,3 +155,4 @@
     </build>
 
 </project>
+
